@@ -17,21 +17,24 @@ html,body{margin:0;height:100%;background:#0b0b1e;color:#fff6d8;font:14px/1.4 ui
 #wrap{position:relative;height:100%;overflow:hidden;outline:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
 #cv{display:block;width:100%;height:100%}
 #ov,#cockpit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hud{position:absolute;pointer-events:none;font-size:11px;letter-spacing:.05em;line-height:1.5;color:#fff6d8}
+.hud{position:absolute;pointer-events:none;font-size:12px;letter-spacing:.05em;line-height:1.5;color:#fff6d8}
 #score{top:26px;left:12px}
-#score b{display:block;font-size:22px;font-weight:600;letter-spacing:.02em}
+#score b{display:block;font-size:30px;font-weight:600;letter-spacing:.02em}
 #score .sm{color:#c9bfe0}
-#mode{top:8px;left:12px;color:#c9bfe0}
+#mode{top:8px;left:12px;color:#c9bfe0;transition:opacity .6s}
+#wave{top:44px;left:50%;transform:translateX(-50%);font-size:14px;font-weight:700;letter-spacing:.08em;color:#ffd27a;white-space:nowrap}
 #info{top:8px;right:12px;text-align:right}
-#msg{top:46px;left:50%;transform:translateX(-50%);font-size:13px;color:#fff6d8;text-align:center;white-space:nowrap}
+#msg{top:102px;left:50%;transform:translateX(-50%);font-size:18px;font-weight:700;background:rgba(20,20,46,.82);border:1px solid #4b3b7a;border-radius:8px;padding:6px 14px;color:#ffd27a;letter-spacing:.06em;color:#fff6d8;text-align:center;white-space:nowrap}
 #keys{left:62px;bottom:16px;color:#c9bfe0;font-size:10px;max-width:calc(100% - 300px)}
 #dev{top:120px;left:12px;max-width:290px;background:rgba(26,26,58,.85);border:1px solid #4b3b7a;padding:8px 10px;display:none;min-width:210px}
 #dev .bar{height:6px;background:#2e2a5a;margin:3px 0 6px}
 #dev .bar i{display:block;height:100%;background:#f08a6a}
 #bpause{position:absolute;left:10px;bottom:10px;width:42px;height:42px;font:inherit;font-size:15px;font-weight:700;letter-spacing:1px;color:#fff6d8;background:rgba(26,26,58,.88);border:1px solid #4b3b7a;border-radius:8px;cursor:pointer}
 #bpause:hover{background:#2e2a5a}
-#tut{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);display:none;align-items:center;gap:12px;background:rgba(20,20,46,.92);border:1px solid #4b3b7a;border-radius:8px;padding:9px 12px;font-size:14px;max-width:calc(100% - 24px)}
-#tutText{color:#ffd27a}
+#tut{position:absolute;left:50%;bottom:118px;border-width:2px!important;border-color:#f08a6a!important;font-size:16px!important;transform:translateX(-50%);display:none;align-items:center;gap:12px;background:rgba(20,20,46,.92);border:1px solid #4b3b7a;border-radius:8px;padding:9px 12px;font-size:14px;max-width:calc(100% - 24px)}
+#tutText{color:#ffd27a;font-weight:700}
+#msg:empty,#obj:empty{display:none}
+#obj{left:0;right:0;margin:0 auto;width:fit-content;bottom:calc(58px + env(safe-area-inset-bottom));font-size:16px;font-weight:700;color:#fff6d8;background:rgba(20,20,46,.85);border:2px solid #4fa3b8;border-radius:10px;padding:8px 16px;max-width:calc(100% - 140px);text-align:center;letter-spacing:.02em;line-height:1.35}
 #bskip{font:inherit;font-size:11px;color:#c9bfe0;background:#1a1a3a;border:1px solid #4b3b7a;border-radius:6px;padding:6px 9px;cursor:pointer;white-space:nowrap}
 button:focus-visible,select:focus-visible{outline:2px solid #8fd0c8;outline-offset:1px}
 .shoprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid #2e2a5a}
@@ -77,7 +80,8 @@ body.touch #info{right:68px;font-size:10px}
 body.touch #msg{white-space:normal;width:92%;top:70px}
 body.touch #mode{display:none}
 @media (max-width:560px){#tut{flex-direction:column;align-items:stretch;gap:8px}#bskip{align-self:flex-end}body.touch #info{top:62px;right:10px;font-size:9px}body.touch #msg{top:170px}}
-body.touch #tut{bottom:calc(200px + env(safe-area-inset-bottom))}
+body.touch #tut{bottom:calc(290px + env(safe-area-inset-bottom))}
+body.touch #obj{bottom:calc(232px + env(safe-area-inset-bottom));max-width:calc(100% - 24px);font-size:14px}
 #tjoy{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border:2px solid rgba(75,59,122,.85);border-radius:50%;background:rgba(26,26,58,.35);display:none}
 #tknob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(255,246,216,.22);border:2px solid rgba(255,246,216,.6);transform:translate(-50%,-50%)}
 .tb{position:absolute;pointer-events:auto;border-radius:50%;background:rgba(26,26,58,.62);border:2px solid #4b3b7a;color:#fff6d8;font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
@@ -99,6 +103,8 @@ body.touch #tut{bottom:calc(200px + env(safe-area-inset-bottom))}
 <div class="hud" id="mode"></div>
 <div class="hud" id="score"><b id="pts">0</b><span id="combo"></span><br><span class="sm" id="best"></span><br><span id="scrap" style="color:#8fd0c8"></span></div>
 <div class="hud" id="info"></div>
+<div class="hud" id="wave"></div>
+<div class="hud" id="obj"></div>
 <div class="hud" id="msg"></div>
 <div class="hud" id="keys"></div>
 <div class="hud" id="dev"></div>
