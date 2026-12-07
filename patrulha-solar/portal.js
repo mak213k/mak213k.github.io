@@ -36,6 +36,8 @@ window.PORTAL = (function () {
     gameplayStart() { if (playing) return; playing = true; safe(s => s.game.gameplayStart()); },
     gameplayStop() { if (!playing) return; playing = false; safe(s => s.game.gameplayStop()); },
     happytime() { safe(s => s.game.happytime()); },
+    /* tipo de aparelho pelo SDK ('desktop' | 'tablet' | 'mobile'); null fora do portal */
+    deviceType() { if (!sdk) return null; try { const d = sdk.user.systemInfo && sdk.user.systemInfo.device; return d && d.type ? String(d.type).toLowerCase() : null; } catch (e) { return null; } },
     isMuted() { return muted; },
     onMute(f) { muteListeners.push(f); },
     /* gravação: módulo Data do portal quando existir (salva na conta do jogador), senão localStorage */
