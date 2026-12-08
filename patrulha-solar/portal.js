@@ -11,7 +11,9 @@ window.PORTAL = (function () {
     if (kind === 'crazygames' && window.CrazyGames && window.CrazyGames.SDK) {
       try {
         const s = window.CrazyGames.SDK;
-        await s.init();
+        /* fora dos domínios do CrazyGames o SDK fica "disabled": não deixamos o início do jogo esperar por ele */
+        const onCG = /crazygames|localhost|127\.0\.0\.1/i.test(location.hostname) || /[?&]useLocalSdk=true/.test(location.search);
+        await Promise.race([s.init(), new Promise((_, rej) => setTimeout(() => rej(new Error('sdk-timeout')), onCG ? 8000 : 1500))]);
         if (s.environment === 'local' || s.environment === 'crazygames') {
           sdk = s;
           try { muted = !!(s.game.settings && s.game.settings.muteAudio); } catch (e) {}

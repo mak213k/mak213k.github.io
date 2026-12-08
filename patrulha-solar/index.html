@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Solar Patrol</title>
+<title>Solar Patrol: Elite Strike</title>
 <style>
 /* VOICE: jogo arcade espacial, direto
    IDEA: cabine de caça em pixel art sobre o Sistema Solar
@@ -20,10 +20,27 @@ html,body{margin:0;height:100%;background:#0b0b1e;color:#fff6d8;font:14px/1.4 ui
 #cv{display:block;width:100%;height:100%}
 #ov,#cockpit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hud{position:absolute;pointer-events:none;font-size:12px;letter-spacing:.05em;line-height:1.5;color:#fff6d8}
-#score{top:26px;left:12px}
+#score{top:104px;left:12px}
+#mission{top:10px;left:12px;background:rgba(20,20,46,.85);border-left:4px solid #ffd27a;border-radius:4px 10px 10px 4px;padding:7px 14px 8px;min-width:210px;max-width:min(360px,48vw)}
+#mission span{display:block;font-size:11px;letter-spacing:.12em;color:#8fd0c8;font-weight:700}
+#mission b{display:block;font-size:18px;line-height:1.2;color:#fff6d8;letter-spacing:.03em}
+#mission em{display:block;font-style:normal;font-size:20px;font-weight:800;color:#ffd27a}
+#mission .bb{display:block;width:min(200px,46vw);height:7px;background:#2e2a5a;border-radius:3px;margin-top:4px;overflow:hidden}#mission .bb i{display:block;height:100%;background:#f08a6a}
+#legend{top:214px;left:12px;display:flex;flex-direction:column;gap:3px;background:rgba(20,20,46,.7);border-radius:8px;padding:6px 10px;font-size:11px}
+#legend span{display:flex;align-items:center;gap:6px}#legend i{font-style:normal}
+#banner{top:30%;left:0;right:0;margin:0 auto;width:fit-content;text-align:center;background:rgba(20,20,46,.9);border:2px solid #ffd27a;border-radius:12px;padding:10px 26px;opacity:0;transform:scale(.9)}
+#banner.show{animation:bnr 3.2s ease forwards}
+@keyframes bnr{0%{opacity:0;transform:scale(.85)}10%{opacity:1;transform:scale(1.04)}18%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+#banner b{display:block;font-size:22px;letter-spacing:.1em;color:#fff6d8}
+.stars{display:block;font-size:30px;color:#ffd27a;letter-spacing:.1em;line-height:1.2}.stars i{font-style:normal;color:#2e2a5a}
+.stars.big{font-size:26px;text-align:center;margin:6px 0}
+#banner small{display:block;font-size:13px;color:#8fd0c8;margin-top:2px}
+.zres{text-align:center}.zres .sub{color:#8fd0c8;letter-spacing:.14em;font-weight:700;margin:0}.zres h1{font-size:34px;margin:2px 0}.zres .unl{color:#ffd27a;font-weight:700;margin-top:10px}.zres .rec{color:#8fd0c8;font-size:24px;font-weight:800;letter-spacing:.08em;margin:8px 0 4px;text-shadow:0 0 10px rgba(143,208,200,.85),0 0 24px rgba(143,208,200,.45);animation:recPop 2.4s ease-out both}
+@keyframes recPop{0%{transform:scale(.4);opacity:0}12%{transform:scale(1.45);opacity:1}22%{transform:scale(1.1)}30%{opacity:.25}38%{opacity:1;transform:scale(1.3)}46%{opacity:.25}54%{opacity:1;transform:scale(1.2)}62%{opacity:.35}70%{opacity:1}100%{transform:scale(1);opacity:1}}
+@media (max-width:560px){.zres .rec{font-size:19px}}.zres .opts{justify-content:center}.zres .opts button.main{background:#ffd27a;color:#0b0b1e;border:0;font-weight:700}
 #score b{display:block;font-size:30px;font-weight:600;letter-spacing:.02em}
 #score .sm{color:#c9bfe0}
-#mode{top:8px;left:12px;color:#c9bfe0;transition:opacity .6s}
+#mode{bottom:40px;left:62px;color:#c9bfe0;transition:opacity .6s}
 #wave{top:44px;left:50%;transform:translateX(-50%);font-size:14px;font-weight:700;letter-spacing:.08em;color:#ffd27a;white-space:nowrap}
 #info{top:8px;right:12px;text-align:right}
 #msg{top:102px;left:50%;transform:translateX(-50%);font-size:18px;font-weight:700;background:rgba(20,20,46,.82);border:1px solid #4b3b7a;border-radius:8px;padding:6px 14px;color:#ffd27a;letter-spacing:.06em;color:#fff6d8;text-align:center;white-space:nowrap}
@@ -57,7 +74,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #8fd0c8;outline-offs
 .legend span.lg{display:flex;align-items:center;justify-content:center}
 .panel button{margin-top:14px;font:inherit;font-size:14px;color:#0b0b1e;background:#ffd27a;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;min-height:44px}
 .panel button:disabled{opacity:.45;cursor:default}
-.zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.zones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .zones button,.opts button{margin:0;background:#1a1a3a;color:#fff6d8;border:1px solid #4b3b7a;font-size:13px;padding:8px 6px;min-height:52px}
 .zones button small{display:block;font-size:10px;color:#c9bfe0}
 .zones button.here{border-color:#8fd0c8}
@@ -82,8 +99,14 @@ body.touch #bpause{left:auto;bottom:auto;top:calc(8px + env(safe-area-inset-top)
 body.touch #info{right:68px;font-size:10px}
 body.touch #msg{white-space:normal;width:92%;top:70px}
 body.touch #mode{display:none}
+body.touch #legend{top:196px}
+@media (max-width:560px){#mission{top:46px;max-width:58vw;min-width:0;padding:4px 10px}#mission b{font-size:14px}#mission em{font-size:16px}#score{top:118px}#score b{font-size:20px}#score .sm{font-size:11px}#legend{display:none!important}body.touch #msg{top:206px!important}#banner{top:206px;padding:6px 16px;max-width:92%}#banner b{font-size:16px}#banner .stars{font-size:22px}#banner small{font-size:11px}}
 @media (max-width:560px){#tut{flex-direction:column;align-items:stretch;gap:8px}#bskip{align-self:flex-end}body.touch #info{top:62px;right:10px;font-size:9px}body.touch #msg{top:170px}}
-body.touch #tut{bottom:calc(290px + env(safe-area-inset-bottom))}
+body.touch #tut{top:calc(58px + env(safe-area-inset-top));bottom:auto;max-width:min(92%,420px);padding:7px 12px}body.touch #tut #tutText{font-size:15px}
+body.touch #wrap:has(#tut[style*="flex"]) #score,body.touch #wrap:has(#tut[style*="flex"]) #mission,body.touch #wrap:has(#tut[style*="flex"]) #legend{display:none!important}
+body.touch #tut{left:0;right:0;margin:0 auto;width:fit-content;transform:none}
+body.touch #wrap:has(#tut[style*="flex"]) #msg{top:174px!important}
+@media (orientation:portrait){body.touch #obj{left:10px!important;right:auto!important;margin:0!important;bottom:calc(118px + env(safe-area-inset-bottom))!important;max-width:calc(50% - 16px)!important;font-size:12px!important;padding:6px 9px!important;text-align:left!important}}
 body.touch #obj{bottom:calc(232px + env(safe-area-inset-bottom));max-width:calc(100% - 24px);font-size:14px}
 #tjoy{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border:2px solid rgba(75,59,122,.85);border-radius:50%;background:rgba(26,26,58,.35);display:none}
 #tknob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(255,246,216,.22);border:2px solid rgba(255,246,216,.6);transform:translate(-50%,-50%)}
@@ -93,12 +116,20 @@ body.touch #obj{bottom:calc(232px + env(safe-area-inset-bottom));max-width:calc(
 #tboost{right:calc(120px + env(safe-area-inset-right));bottom:calc(36px + env(safe-area-inset-bottom));width:72px;height:72px}
 #troll{right:calc(26px + env(safe-area-inset-right));bottom:calc(142px + env(safe-area-inset-bottom));width:66px;height:66px}
 @media (max-width:560px){.zones{grid-template-columns:repeat(2,minmax(0,1fr))}#keys{display:none}}
+#boot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b0b1e;transition:opacity .35s}
+#boot b{font-size:clamp(28px,7vw,56px);font-weight:800;letter-spacing:.06em;color:#fff6d8;text-shadow:0 3px 0 #f08a6a,0 6px 0 #2e2a5a;text-align:center;line-height:1}
+#boot em{font-style:normal;font-weight:800;letter-spacing:.16em;color:#ffd27a;font-size:clamp(14px,3vw,24px);margin-top:-6px}
+#boot i{display:block;width:min(240px,60vw);height:6px;background:#2e2a5a;border-radius:3px;overflow:hidden}
+#boot i:after{content:'';display:block;width:35%;height:100%;background:#8fd0c8;animation:bootbar 1s ease-in-out infinite alternate}
+@keyframes bootbar{from{transform:translateX(-10%)}to{transform:translateX(200%)}}
+@media (prefers-reduced-motion:reduce){#boot i:after{animation:none;width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 <script>window.PORTAL_KIND="crazygames"</script>
 </head>
 <body>
+<div id="boot" aria-live="polite"><b>SOLAR<br>PATROL</b><em>ELITE STRIKE</em><i></i></div>
 <div id="app">
 <div id="wrap" tabindex="0">
 <canvas id="cv"></canvas>
@@ -107,7 +138,10 @@ body.touch #obj{bottom:calc(232px + env(safe-area-inset-bottom));max-width:calc(
 <div class="hud" id="mode"></div>
 <div class="hud" id="score"><b id="pts">0</b><span id="combo"></span><br><span class="sm" id="best"></span><br><span id="scrap" style="color:#8fd0c8"></span></div>
 <div class="hud" id="info"></div>
-<div class="hud" id="wave"></div>
+<div class="hud" id="wave" style="display:none"></div>
+<div class="hud" id="mission"><span id="mZone"></span><b id="mName"></b><em id="mCount"></em></div>
+<div class="hud" id="legend"><span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 8 L2 14 Z" fill="#f08a6a" stroke="#0b0b1e" stroke-width="2"/></svg><i data-t="lgE"></i></span><span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 8 L2 14 Z" fill="#ffd27a" stroke="#0b0b1e" stroke-width="2"/></svg><i data-t="lgEl"></i></span><span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 8 L2 14 Z" fill="#8fd0c8" stroke="#0b0b1e" stroke-width="2"/></svg><i data-t="lgT"></i></span><span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L15 8 L8 15 L1 8 Z" fill="#8fd0c8"/></svg><i data-t="lgS"></i></span></div>
+<div class="hud" id="banner"></div>
 <div class="hud" id="obj"></div>
 <div class="hud" id="msg"></div>
 <div class="hud" id="keys"></div>
@@ -140,15 +174,22 @@ body.touch #obj{bottom:calc(232px + env(safe-area-inset-bottom));max-width:calc(
 <p id="hgMsg" style="min-height:20px"></p>
 <button id="bhgclose" data-t="close"></button>
 </div></div>
+<div class="layer" id="zres"><div class="panel zres" id="zresBody"></div></div>
 <div class="layer" id="pz"><div class="panel" id="pzBody"></div></div>
 </div>
 </div>
 <script src="three.min.js"></script>
 <script src="i18n.js"></script>
 <script src="portal.js"></script>
+<script src="models.js"></script>
 <script src="game.js"></script>
 <script>
-(async function(){try{await PORTAL.init()}catch(e){}PORTAL.loadingStart();const begin=startGame();PORTAL.loadingStop();begin()})();
+(async function(){const t0=performance.now();try{await PORTAL.init()}catch(e){}const tSdk=Math.round(performance.now()-t0);PORTAL.loadingStart();
+/* espera a tela de carregamento aparecer antes do trabalho pesado (montar a cena e compilar os shaders) */
+await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+const begin=startGame();PORTAL.loadingStop();begin();
+requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=document.getElementById('boot');b.style.opacity='0';setTimeout(()=>b.remove(),400);
+console.info('[Solar Patrol] pronto em '+Math.round(performance.now()-t0)+' ms · SDK do portal: '+tSdk+' ms · shaders: '+((window.__bootMs||{}).compile||'?')+' ms · portal ativo: '+PORTAL.active)}))})();
 </script>
 </body>
 </html>
